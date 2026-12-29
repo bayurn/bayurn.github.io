@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import clsx from "clsx";
-import { useLanguage } from "@/context/LanguageContext";
-import LanguageSwitcher from "./LanguageSwitcher";
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import Link from 'next/link';
+import clsx from 'clsx';
+import { useLanguage } from '@/context/LanguageContext';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -14,31 +14,39 @@ export default function Navbar() {
   const { t } = useLanguage();
 
   const navLinks = [
-    { name: t.nav.experience, href: "#experience" },
-    { name: t.nav.projects, href: "#projects" },
-    { name: t.nav.skills, href: "#skills" },
-    { name: t.nav.about, href: "#about" },
+    { name: t.nav.experience, href: '/#experience' },
+    { name: t.nav.projects, href: '/#projects' },
+    { name: t.nav.skills, href: '/#skills' },
+    { name: t.nav.about, href: '/#about' },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <header
       className={clsx(
-        "fixed top-0 left-0 w-full z-50 transition-all duration-300",
+        'fixed top-0 left-0 w-full z-50 transition-all duration-300',
         isScrolled
-          ? "bg-[#0f1115]/90 backdrop-blur-md border-b border-white/5"
-          : "bg-transparent"
+          ? 'bg-[#0f1115]/90 backdrop-blur-md border-b border-white/5'
+          : 'bg-transparent',
       )}
     >
-      <div className={clsx("container mx-auto px-6 md:px-12 flex justify-between items-center transition-all duration-300", isScrolled ? "h-16" : "h-24")}>
-        <Link href="/" className="text-xl font-bold tracking-tighter text-white relative z-50">
+      <div
+        className={clsx(
+          'container mx-auto px-6 md:px-12 flex justify-between items-center transition-all duration-300',
+          isScrolled ? 'h-16' : 'h-24',
+        )}
+      >
+        <Link
+          href="/"
+          className="text-xl font-bold tracking-tighter text-white relative z-50"
+        >
           Bayu<span className="text-blue-500">.</span>
         </Link>
 
